@@ -11,7 +11,7 @@
 | Role | Student Full Name | EPITA Login | GitHub Username | Assigned Lead Responsibility |
 | :--- | :--- | :--- | :--- | :--- |
 | **Student A** | [GOURUPRASAD PARTHIBAN] | `[gouruprasad.parthiban@pita.fr]` | `@[Gouruprasad]` | Cycle 1 Tests (RED) & Cycle 3 Logic (GREEN) |
-| **Student B** | [FIRSTNAME LASTNAME] | `[login.epita]` | `@[github_username]` | Cycle 2 Tests (RED) & Cycle 1 Logic (GREEN) |
+| **Student B** | [ARLEEN FELICIEN LEO SILVESTER FELICIEN] | `[arleen-felicien.leo-silvester-felicien.epita.fr]` | `@[arleenfelicien22]` | Cycle 2 Tests (RED) & Cycle 1 Logic (GREEN) |
 | **Student C** | [FIRSTNAME LASTNAME] | `[login.epita]` | `@[github_username]` | Cycle 3 Tests (RED) & Cycle 2 Logic (GREEN) |
 
 - **Team / Group ID:** `[group 4]`
@@ -84,12 +84,17 @@ def test_calculate_discount_valid(amount_cents: int, profile: str, expected_disc
 *Paste the code of your test proving that no funds were deducted when a transfer failed:*
 
 ```python
-# Paste your test here
+def test_transfer_insufficient_funds_leaves_balances_untouched(funded_repo):
+    with pytest.raises(InsufficientFundsError):
+        funded_repo.transfer("bob.epita", "alice.epita", 9999)
+
+    assert funded_repo.get_wallet("bob.epita").balance_cents == 2000
+    assert funded_repo.get_wallet("alice.epita").balance_cents == 5000
 ```
 
 ### 3. Git TDD Evidence
-- **Commit SHA for Failing Tests (RED):** `[commit_sha]` — *Commit message: `test(cycle2): ...`*
-- **Commit SHA for Passing Logic (GREEN):** `[commit_sha]` — *Commit message: `feat(cycle2): ...`*
+- **Commit SHA for Failing Tests (RED):** N/A — no separate RED commit was reported.
+- **Commit SHA for Passing Logic (GREEN):** `b3842f2`
 
 ---
 
@@ -114,7 +119,7 @@ def test_calculate_discount_valid(amount_cents: int, profile: str, expected_disc
 > [The test proves no real network packets were transmitted because we used monkeypatch.setattr(requests, "post", fake_post). This temporarily replaces the actual requests.post function in the requests module with our fake function. Therefore, when PaymentService calls requests.post, it executes our local fake function instead of making a real HTTP request to the internet. The real network layer is completely bypassed.]
 
 ### 3. Git TDD Evidence
-- **Commit SHA for Failing Tests (RED):** `[commit_sha]` — *Commit message: `test(cycle3): ...`*
+- **Commit SHA for Failing Tests (RED):** N/A — no separate RED commit was reported.
 - **Commit SHA for Passing Logic (GREEN):** `d2d2019` — *Commit message: `feat(cycle3): implement resilient PaymentService`*
 
 ---
@@ -127,7 +132,7 @@ uv run pytest --cov=src --cov-branch --cov-report=term-missing
 ```
 
 ```text
-# Paste terminal coverage report output here
+uv run pytest --cov=src --cov-branch --cov-report=term-missing
 ```
 
 - **Final Branch Coverage Percentage:** `____ %`
