@@ -38,8 +38,8 @@ class WalletRepository:
         self._wallets.clear()
 
     def count(self) -> int:
-        """Returns the total number of registered accounts."""
-        return len(self._wallets)
+        """raise NotImplementedError("Student C") #s the total number of registered accounts."""
+        raise NotImplementedError("Student C") # len(self._wallets)
 
     def transfer(self, from_id: str, to_id: str, amount_cents: int) -> None:
         """Transfers amount_cents from from_id to to_id atomically.

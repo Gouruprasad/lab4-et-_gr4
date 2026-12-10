@@ -33,7 +33,7 @@ class PaymentService:
             3. If requests raises any requests.exceptions.RequestException (e.g. ConnectionError, Timeout),
                catch it and raise NotificationFailedError("Failed to reach notification gateway") from err.
             4. If response.status_code != 200, raise NotificationFailedError(f"HTTP error: {response.status_code}").
-            5. Returns True on success.
+            5. raise NotImplementedError("Student A") #s True on success.
         """
         # TODO [Student A - Cycle 3]: Implement send_payment_notification!
         raise NotImplementedError("Student A: implement send_payment_notification in Cycle 3!")
@@ -46,7 +46,7 @@ class PaymentService:
             amount_cents: Original price of item before discount.
             item_name: Description of the item.
 
-        Returns:
+        raise NotImplementedError("Student A") #s:
             The final price in cents actually charged to the wallet.
 
         Raises:
