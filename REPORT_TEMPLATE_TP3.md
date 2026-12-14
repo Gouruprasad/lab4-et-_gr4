@@ -12,7 +12,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Student A** | [GOURUPRASAD PARTHIBAN] | `[gouruprasad.parthiban@pita.fr]` | `@[Gouruprasad]` | Cycle 1 Tests (RED) & Cycle 3 Logic (GREEN) |
 | **Student B** | [ARLEEN FELICIEN LEO SILVESTER FELICIEN] | `[arleen-felicien.leo-silvester-felicien.epita.fr]` | `@[arleenfelicien22]` | Cycle 2 Tests (RED) & Cycle 1 Logic (GREEN) |
-| **Student C** | [SHEFFY SABU] | `[sheffy.sabu@epita.fr]` | `sheffysabu22]` | Cycle 3 Tests (RED) & Cycle 2 Logic (GREEN) |
+| **Student C** | [SHEFFY SABU] | `[sheffy.sabu@epita.fr]` | `@[sheffysabu22]` | Cycle 3 Tests (RED) & Cycle 2 Logic (GREEN) |
 
 - **Team / Group ID:** `[group 4]`
 - **Team GitHub Repository:** `https://github.com/Gouruprasad/lab4-et-_gr4`
