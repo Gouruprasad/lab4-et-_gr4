@@ -1,0 +1,10 @@
+Part 1: Scaffolding, PyTest Setup & Fixture Architecture
+1. PyTest Fixture Lifecycle (yield vs return)
+Copy and paste this answer:
+
+The empty_repo fixture uses yield instead of return because it allows us to execute teardown code. Before the yield, the fixture instantiates and sets up a fresh WalletRepository. During test execution, the test function receives this repository instance and operates on it. After the test finishes (regardless of whether it passed or failed), the code after the yield runs, calling repo.clear() to wipe the repository. A simple return would only provide the object but would not allow us to clean up the state afterward.
+
+2. State Isolation & Flaky Tests
+Copy and paste this answer:
+
+State isolation is critical because tests should be independent and deterministic. If empty_repo were scoped as scope="session", the same repository instance would be shared across all tests in the session. If one test adds a wallet or mutates a balance without cleanup, the next test would start with dirty data. This leads to "flaky tests"—tests that pass or fail depending on the order they are run in. Isolating state ensures every test starts from a known, clean slate.
